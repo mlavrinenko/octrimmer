@@ -42,7 +42,7 @@ typecheck:
 test:
     out=$(npx vitest run --reporter=dot 2>&1) || { printf '%s\n' "$out"; exit 1; }
 
-# jscpd (the Rust port, packaged via qahq in flake.nix) fails on any
+# jscpd (the Rust port, packaged in nix/dev/flake.nix) fails on any
 # duplicated block of >=50 tokens, naming both spans. Fix a finding by
 # extracting a shared helper — never by shuffling tokens until the detector
 # loses the scent.
